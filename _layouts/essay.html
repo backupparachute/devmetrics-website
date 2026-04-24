@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<article class="container py-5">
+  <div class="col-lg-8 mx-auto">
+    <p class="text-uppercase small text-body-secondary mb-2">Writing</p>
+    <h1 class="mb-3">{{ page.title }}</h1>
+    {% if page.summary %}<p class="lead text-body-secondary">{{ page.summary }}</p>{% endif %}
+    {% if page.published == false %}
+      <span class="badge bg-secondary">Draft</span>
+    {% endif %}
+
+    <div class="mt-4 fs-5 lh-lg">
+      {{ content }}
+    </div>
+
+    {% if page.related_calculator %}
+      {% assign calc = site.calculators | where: "slug", page.related_calculator | first %}
+      {% if calc %}
+        <div class="mt-5 pt-4 border-top">
+          <a class="link-body-emphasis" href="{{ calc.url | relative_url }}">
+            Run the {{ calc.title }} calculator &rarr;
+          </a>
+        </div>
+      {% endif %}
+    {% endif %}
+
+    {% include cta-ctoconnect.html %}
+  </div>
+</article>

@@ -1,0 +1,33 @@
+---
+layout: default
+---
+<div class="container py-5">
+  <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb small">
+      <li class="breadcrumb-item"><a href="{{ '/' | relative_url }}">Home</a></li>
+      <li class="breadcrumb-item"><a href="{{ '/calculators/' | relative_url }}">Calculators</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
+    </ol>
+  </nav>
+
+  <div class="col-lg-10 mx-auto">
+    <h1 class="mb-3">{{ page.title }}</h1>
+    {% if page.claim %}<p class="lead text-body-secondary mb-5">{{ page.claim }}</p>{% endif %}
+
+    {{ content }}
+
+    {% if page.related_essay %}
+      {% assign essay = site.essays | where: "slug", page.related_essay | first %}
+      {% if essay %}
+        <div class="mt-5">
+          <a class="link-body-emphasis" href="{{ essay.url | relative_url }}">
+            Related reading: {{ essay.title }} &rarr;
+          </a>
+        </div>
+      {% endif %}
+    {% endif %}
+
+    {% include cta-ctoconnect.html %}
+  </div>
+</div>
+<script src="{{ '/assets/js/calculators/' | append: page.slug | append: '.js' | relative_url }}"></script>

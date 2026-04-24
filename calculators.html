@@ -1,0 +1,30 @@
+---
+layout: default
+title: Calculators
+permalink: /calculators/
+---
+<div class="container py-5">
+  <div class="col-lg-10 mx-auto">
+    <p class="text-uppercase small text-body-secondary mb-2">Calculators</p>
+    <h1 class="mb-3">Run the numbers</h1>
+    <p class="lead text-body-secondary mb-5">
+      Browser-based calculators for the metrics that actually predict whether a dev team is healthy.
+      Paste your data, read the result, close the tab.
+    </p>
+
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      {% assign calcs = site.calculators | sort: "order" %}
+      {% for calc in calcs %}
+        <div class="col">
+          <div class="card h-100 bg-body-tertiary border-0">
+            <div class="card-body p-4">
+              <h2 class="h5 mb-2">{{ calc.title }}</h2>
+              <p class="text-body-secondary mb-4">{{ calc.claim }}</p>
+              <a href="{{ calc.url | relative_url }}" class="link-body-emphasis">Run &rarr;</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

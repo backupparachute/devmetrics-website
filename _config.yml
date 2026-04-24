@@ -1,0 +1,45 @@
+title: devmetrics.io
+tagline: "Velocity is a trap. Deploy more often and everything else has to get better."
+description: "Browser-based calculators and essays on dev team metrics that matter."
+url: "https://devmetrics.io"
+author: "Backup Parachute Software"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+collections:
+  calculators:
+    output: true
+    permalink: /calculators/:name/
+  essays:
+    output: true
+    permalink: /writing/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "calculators"
+    values:
+      layout: "calculator"
+  - scope:
+      path: ""
+      type: "essays"
+    values:
+      layout: "essay"
+  - scope:
+      path: ""
+    values:
+      layout: "default"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - README.md
+  - .github
+  - node_modules
