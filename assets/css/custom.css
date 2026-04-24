@@ -70,10 +70,29 @@
 .chart-svg .axis-line { stroke: var(--bs-border-color); stroke-width: 1; }
 .chart-svg .bar { fill: var(--bs-primary); }
 .chart-svg .bar-muted { fill: var(--bs-border-color); }
-.chart-svg .label { fill: var(--bs-body-secondary-color); font-size: 11px; font-family: var(--bs-font-monospace); }
+.chart-svg .label {
+  fill: var(--bs-body-secondary-color);
+  font-size: 11px;
+  font-family: var(--bs-font-monospace);
+  paint-order: stroke fill;
+  stroke: var(--bs-body-tertiary-bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
 .chart-svg .line { fill: none; stroke: var(--bs-primary); stroke-width: 2; }
 .chart-svg .point { fill: var(--bs-primary); }
 
 .stage-bar-segment:not(:last-child) {
   border-right: 1px solid var(--bs-body-bg);
+}
+
+.clickable-card {
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.clickable-card:hover {
+  background-color: #1c242c !important;
+}
+.clickable-card .stretched-link::after {
+  border-radius: inherit;
 }

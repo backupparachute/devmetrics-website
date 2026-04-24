@@ -91,6 +91,13 @@
   document.getElementById("btn-calc").addEventListener("click", calc);
   document.getElementById("btn-reset").addEventListener("click", reset);
   document.getElementById("btn-copy").addEventListener("click", copy);
+  document.getElementById("btn-clear-history").addEventListener("click", function () {
+    dm.clearRuns(KEY);
+    dm.renderHistoryChart(rHistoryChart, [], "pct", "Change failure %");
+  });
+  document.getElementById("btn-copy-card").addEventListener("click", function () {
+    dm.copyCardAsImage(resultCard);
+  });
   dm.bindKeys(form, calc, reset);
 
   restore();

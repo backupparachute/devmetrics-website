@@ -16,11 +16,11 @@ permalink: /calculators/
       {% assign calcs = site.calculators | sort: "order" %}
       {% for calc in calcs %}
         <div class="col">
-          <div class="card h-100 bg-body-tertiary border-0">
+          <div class="card clickable-card h-100 bg-body-tertiary border-0 position-relative">
             <div class="card-body p-4">
               <h2 class="h5 mb-2">{{ calc.title }}</h2>
               <p class="text-body-secondary mb-4">{{ calc.claim }}</p>
-              <a href="{{ calc.url | relative_url }}" class="link-body-emphasis">Run &rarr;</a>
+              <a href="{{ calc.url | relative_url }}" class="link-body-emphasis stretched-link">Run &rarr;</a>
             </div>
           </div>
         </div>

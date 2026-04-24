@@ -23,14 +23,14 @@ related_essay: "raise-your-deploy-cadence"
     <div class="tab-pane fade show active" id="tab-year" role="tabpanel">
       <div class="row g-3">
         <div class="col-sm-6">
+          <label for="year-day" class="form-label">Current day of year</label>
+          <input type="number" min="1" max="366" step="1" class="form-control font-monospace" id="year-day" value="{{ site.time | date: '%j' | plus: 0 }}">
+          <div class="form-text">Defaults to today (day <span id="today-doy">—</span>).</div>
+        </div>
+        <div class="col-sm-6">
           <label for="year-builds" class="form-label">Current build number</label>
           <input type="number" min="1" step="1" class="form-control font-monospace" id="year-builds" placeholder="e.g. 47">
           <div class="form-text">Total deploys so far this year.</div>
-        </div>
-        <div class="col-sm-6">
-          <label for="year-day" class="form-label">Current day of year</label>
-          <input type="number" min="1" max="366" step="1" class="form-control font-monospace" id="year-day">
-          <div class="form-text">Defaults to today (day <span id="today-doy">—</span>).</div>
         </div>
       </div>
     </div>
@@ -68,7 +68,7 @@ related_essay: "raise-your-deploy-cadence"
     </div>
   </div>
 
-  <div class="d-flex gap-2 mt-4">
+  <div class="d-flex gap-2 mt-4 mb-5">
     <button type="button" class="btn btn-primary" id="btn-calc">Calculate</button>
     <button type="button" class="btn btn-outline-secondary" id="btn-reset">Reset</button>
     <button type="button" class="btn btn-outline-secondary ms-auto" id="btn-copy">Copy result</button>
@@ -77,6 +77,12 @@ related_essay: "raise-your-deploy-cadence"
 
 <div class="card bg-body-tertiary border-0 mt-4 d-none" id="result-card">
   <div class="card-body p-4">
+    <div class="d-flex justify-content-end mb-3 no-capture">
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-copy-card">
+        <i class="bi bi-clipboard"></i> Copy card
+      </button>
+    </div>
+
     <div class="row g-4 align-items-end">
       <div class="col-md-6">
         <p class="text-uppercase small text-body-secondary mb-1">Average days between deploys</p>
@@ -92,13 +98,16 @@ related_essay: "raise-your-deploy-cadence"
       <span class="ms-2 text-body-secondary" id="r-tier-label"></span>
     </div>
 
-    <div class="mt-4" id="r-interval-wrap">
+    <div class="mt-4 mb-3" id="r-interval-wrap">
       <p class="text-uppercase small text-body-secondary mb-2">Intervals between consecutive deploys (days)</p>
       <div id="r-interval-chart"></div>
     </div>
 
-    <div class="mt-4">
-      <p class="text-uppercase small text-body-secondary mb-2">Your history</p>
+    <div class="mt-4 mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <p class="text-uppercase small text-body-secondary mb-0">Your history</p>
+        <button type="button" class="btn btn-sm btn-link link-secondary p-0 no-capture" id="btn-clear-history">Clear history</button>
+      </div>
       <div id="r-history-chart"></div>
     </div>
   </div>

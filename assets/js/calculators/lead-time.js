@@ -15,7 +15,7 @@
   const rStageTable = document.getElementById("r-stage-table");
 
   const STAGES = [
-    { name: "Backlog dwell", from: "idea", to: "started", color: "var(--bs-border-color)" },
+    { name: "Backlog dwell", from: "idea", to: "started", color: "#F87171" },
     { name: "Dev time",      from: "started", to: "opened", color: "#7DD3FC" },
     { name: "Review dwell",  from: "opened", to: "merged", color: "#FBBF24" },
     { name: "Deploy dwell",  from: "merged", to: "deployed", color: "#5EEAD4" }
@@ -120,6 +120,9 @@
   document.getElementById("btn-calc").addEventListener("click", calc);
   document.getElementById("btn-reset").addEventListener("click", reset);
   document.getElementById("btn-copy").addEventListener("click", copy);
+  document.getElementById("btn-copy-card").addEventListener("click", function () {
+    dm.copyCardAsImage(resultCard);
+  });
   dm.bindKeys(form, calc, reset);
 
   restore();

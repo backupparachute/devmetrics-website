@@ -30,7 +30,7 @@ related_essay: "idea-to-prod-is-the-only-timeline-that-matters"
     </div>
   </div>
 
-  <div class="d-flex gap-2 mt-4">
+  <div class="d-flex gap-2 mt-4 mb-5">
     <button type="button" class="btn btn-primary" id="btn-calc">Calculate</button>
     <button type="button" class="btn btn-outline-secondary" id="btn-reset">Reset</button>
     <button type="button" class="btn btn-outline-secondary ms-auto" id="btn-copy">Copy result</button>
@@ -41,6 +41,12 @@ related_essay: "idea-to-prod-is-the-only-timeline-that-matters"
 
 <div class="card bg-body-tertiary border-0 mt-4 d-none" id="result-card">
   <div class="card-body p-4">
+    <div class="d-flex justify-content-end mb-3 no-capture">
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-copy-card">
+        <i class="bi bi-clipboard"></i> Copy card
+      </button>
+    </div>
+
     <p class="text-uppercase small text-body-secondary mb-1">Total lead time</p>
     <p class="metric-value font-monospace mb-0" id="r-total">—</p>
 

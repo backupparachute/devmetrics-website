@@ -20,11 +20,21 @@
     { label: "1000+", min: 1000, max: Infinity }
   ];
 
+  function parseLine(line) {
+    // Prefer signed numbers (GitHub "+374 -147" format), fall back to plain number.
+    const signed = line.match(/[+-]\d+/g);
+    if (signed && signed.length > 0) {
+      return signed.reduce((sum, n) => sum + Math.abs(parseInt(n, 10)), 0);
+    }
+    const plain = line.match(/\d+/);
+    return plain ? parseInt(plain[0], 10) : NaN;
+  }
+
   function parseLoc(raw) {
     const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
     const nums = [], bad = [];
     lines.forEach((line, i) => {
-      const n = Number(line.replace(/[, ]/g, ""));
+      const n = parseLine(line);
       if (!isFinite(n) || n < 0) bad.push(i + 1);
       else nums.push(n);
     });
@@ -72,7 +82,11 @@
     }
 
     const counts = BUCKETS.map(b => nums.filter(n => n >= b.min && n < b.max).length);
-    dm.renderBarChart(rHistogram, counts, { height: 180 });
+    dm.renderBarChart(rHistogram, counts, {
+      height: 200,
+      showValues: true,
+      xEdgeLabels: ["0", "50", "200", "400", "1000", "1000+"]
+    });
 
     resultCard.classList.remove("d-none");
 
@@ -100,6 +114,9 @@
   document.getElementById("btn-calc").addEventListener("click", calc);
   document.getElementById("btn-reset").addEventListener("click", reset);
   document.getElementById("btn-copy").addEventListener("click", copy);
+  document.getElementById("btn-copy-card").addEventListener("click", function () {
+    dm.copyCardAsImage(resultCard);
+  });
   dm.bindKeys(form, calc, reset);
 
   restore();

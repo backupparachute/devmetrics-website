@@ -127,7 +127,7 @@
 
     if (r.intervals && r.intervals.length) {
       rIntervalWrap.classList.remove("d-none");
-      dm.renderBarChart(rIntervalChart, r.intervals, { height: 160 });
+      dm.renderBarChart(rIntervalChart, r.intervals, { height: 160, showValues: true });
     } else {
       rIntervalWrap.classList.add("d-none");
     }
@@ -198,6 +198,13 @@
   document.getElementById("btn-calc").addEventListener("click", calc);
   document.getElementById("btn-reset").addEventListener("click", reset);
   document.getElementById("btn-copy").addEventListener("click", copy);
+  document.getElementById("btn-clear-history").addEventListener("click", function () {
+    dm.clearRuns(KEY);
+    dm.renderHistoryChart(rHistoryChart, [], "avgDays", "Avg days between deploys");
+  });
+  document.getElementById("btn-copy-card").addEventListener("click", function () {
+    dm.copyCardAsImage(resultCard);
+  });
   dm.bindKeys(form, calc, reset);
 
   init();

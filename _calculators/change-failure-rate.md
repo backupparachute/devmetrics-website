@@ -24,7 +24,7 @@ related_essay: "raise-your-deploy-cadence"
     </div>
   </div>
 
-  <div class="d-flex gap-2 mt-4">
+  <div class="d-flex gap-2 mt-4 mb-5">
     <button type="button" class="btn btn-primary" id="btn-calc">Calculate</button>
     <button type="button" class="btn btn-outline-secondary" id="btn-reset">Reset</button>
     <button type="button" class="btn btn-outline-secondary ms-auto" id="btn-copy">Copy result</button>
@@ -33,6 +33,12 @@ related_essay: "raise-your-deploy-cadence"
 
 <div class="card bg-body-tertiary border-0 mt-4 d-none" id="result-card">
   <div class="card-body p-4">
+    <div class="d-flex justify-content-end mb-3 no-capture">
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-copy-card">
+        <i class="bi bi-clipboard"></i> Copy card
+      </button>
+    </div>
+
     <p class="text-uppercase small text-body-secondary mb-1">Change failure rate</p>
     <p class="metric-value font-monospace mb-0" id="r-cfr">—</p>
     <div class="mt-3">
@@ -41,8 +47,11 @@ related_essay: "raise-your-deploy-cadence"
     </div>
     <p class="text-body-secondary mt-3 mb-0" id="r-note"></p>
 
-    <div class="mt-4">
-      <p class="text-uppercase small text-body-secondary mb-2">Your history</p>
+    <div class="mt-4 mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <p class="text-uppercase small text-body-secondary mb-0">Your history</p>
+        <button type="button" class="btn btn-sm btn-link link-secondary p-0 no-capture" id="btn-clear-history">Clear history</button>
+      </div>
       <div id="r-history-chart"></div>
     </div>
   </div>

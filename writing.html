@@ -18,9 +18,9 @@ permalink: /writing/
     {% if published.size > 0 %}
       <div class="mb-5">
         {% for essay in published %}
-          <article class="mb-4 pb-4 border-bottom">
+          <article class="mb-4 pb-4 border-bottom position-relative clickable-card rounded px-2 py-2">
             <h2 class="h4 mb-1">
-              <a class="link-body-emphasis text-decoration-none" href="{{ essay.url | relative_url }}">{{ essay.title }}</a>
+              <a class="link-body-emphasis text-decoration-none stretched-link" href="{{ essay.url | relative_url }}">{{ essay.title }}</a>
             </h2>
             <p class="text-body-secondary mb-0">{{ essay.summary }}</p>
           </article>
@@ -31,9 +31,9 @@ permalink: /writing/
     {% if drafts.size > 0 %}
       <h2 class="h6 text-uppercase text-body-secondary mt-5 mb-3">In progress</h2>
       {% for essay in drafts %}
-        <article class="mb-4 pb-4 border-bottom">
+        <article class="mb-4 pb-4 border-bottom position-relative clickable-card rounded px-2 py-2">
           <h3 class="h5 mb-1">
-            <a class="link-body-emphasis text-decoration-none" href="{{ essay.url | relative_url }}">{{ essay.title }}</a>
+            <a class="link-body-emphasis text-decoration-none stretched-link" href="{{ essay.url | relative_url }}">{{ essay.title }}</a>
             <span class="badge bg-secondary ms-1 align-middle">Draft</span>
           </h3>
           <p class="text-body-secondary mb-0">{{ essay.summary }}</p>

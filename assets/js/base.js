@@ -47,11 +47,14 @@
     }
     const w = options.width || 600;
     const h = options.height || 180;
-    const pad = { l: 32, r: 12, t: 12, b: 24 };
-    const max = Math.max.apply(null, values.concat([options.min || 0]));
+    const pad = { l: 8, r: 8, t: 18, b: 24 };
+    const max = Math.max.apply(null, values);
     const innerW = w - pad.l - pad.r;
     const innerH = h - pad.t - pad.b;
     const barW = innerW / values.length;
+    const formatValue = options.formatValue || function (v) {
+      return Number.isInteger(v) ? String(v) : Number(v).toFixed(1);
+    };
 
     const svg = svgEl("svg", {
       class: "chart-svg",
@@ -75,16 +78,18 @@
         height: bh,
         rx: 2
       }));
-    });
 
-    if (options.labelMax) {
-      const t = svgEl("text", {
-        class: "label",
-        x: pad.l, y: pad.t + 10
-      });
-      t.textContent = "max " + options.formatValue ? options.formatValue(max) : String(max);
-      svg.appendChild(t);
-    }
+      if (options.showValues && v > 0) {
+        const label = svgEl("text", {
+          class: "label",
+          x: pad.l + i * barW + barW / 2,
+          y: h - pad.b - bh - 5,
+          "text-anchor": "middle"
+        });
+        label.textContent = formatValue(v);
+        svg.appendChild(label);
+      }
+    });
 
     if (options.xLabel) {
       const t = svgEl("text", {
@@ -96,7 +101,115 @@
       svg.appendChild(t);
     }
 
+    if (options.xEdgeLabels && options.xEdgeLabels.length) {
+      options.xEdgeLabels.forEach(function (text, i) {
+        const x = pad.l + i * barW;
+        const anchor = i === 0 ? "start" :
+          (i === options.xEdgeLabels.length - 1 ? "end" : "middle");
+        const lab = svgEl("text", {
+          class: "label",
+          x: x, y: h - 6,
+          "text-anchor": anchor
+        });
+        lab.textContent = text;
+        svg.appendChild(lab);
+      });
+    }
+
     container.appendChild(svg);
+  };
+
+  function blobToBase64(blob) {
+    return new Promise(function (resolve) {
+      const reader = new FileReader();
+      reader.onloadend = function () {
+        const s = String(reader.result);
+        resolve(s.slice(s.indexOf(",") + 1));
+      };
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function downloadBlob(blob, filename) {
+    const u = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = u;
+    a.download = filename || "devmetrics-chart.png";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
+  }
+
+  function writeImageToClipboard(pngBlob, linkUrl) {
+    if (navigator.clipboard && window.ClipboardItem) {
+      blobToBase64(pngBlob).then(function (b64) {
+        const html = '<a href="' + linkUrl + '"><img src="data:image/png;base64,' + b64 + '" alt="devmetrics.io"></a>';
+        navigator.clipboard.write([
+          new ClipboardItem({
+            "image/png": pngBlob,
+            "text/html": new Blob([html], { type: "text/html" }),
+            "text/plain": new Blob([linkUrl], { type: "text/plain" })
+          })
+        ]).then(
+          function () { ns.toast("Copied to clipboard"); },
+          function () { downloadBlob(pngBlob); ns.toast("Clipboard blocked. Downloaded instead."); }
+        );
+      });
+    } else {
+      downloadBlob(pngBlob);
+      ns.toast("Downloaded");
+    }
+  }
+
+  ns.copyCardAsImage = function (cardEl, options) {
+    options = options || {};
+    const linkUrl = options.url || (location.origin + location.pathname);
+    const displayUrl = linkUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    const scale = options.scale || 2;
+    const bgColor = "#161C22";
+    const footerH = 54;
+
+    if (!window.html2canvas) {
+      ns.toast("Image library still loading. Try again in a second.");
+      return;
+    }
+
+    window.html2canvas(cardEl, {
+      backgroundColor: bgColor,
+      scale: scale,
+      logging: false,
+      useCORS: true,
+      ignoreElements: function (el) {
+        return el.classList && el.classList.contains("no-capture");
+      }
+    }).then(function (cardCanvas) {
+      const finalCanvas = document.createElement("canvas");
+      finalCanvas.width = cardCanvas.width;
+      finalCanvas.height = cardCanvas.height + footerH * scale;
+      const ctx = finalCanvas.getContext("2d");
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
+      ctx.drawImage(cardCanvas, 0, 0);
+
+      const pad = 20 * scale;
+      ctx.textBaseline = "top";
+      ctx.fillStyle = "#5EEAD4";
+      ctx.font = "600 " + (13 * scale) + "px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      ctx.fillText("devmetrics.io", pad, cardCanvas.height + 14 * scale);
+
+      ctx.fillStyle = "#8A95A1";
+      ctx.font = (11 * scale) + "px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      ctx.fillText(displayUrl, pad, cardCanvas.height + 32 * scale);
+
+      finalCanvas.toBlob(function (pngBlob) {
+        if (!pngBlob) { ns.toast("Could not generate image"); return; }
+        writeImageToClipboard(pngBlob, linkUrl);
+      }, "image/png");
+    }).catch(function (err) {
+      console.error("html2canvas error", err);
+      ns.toast("Could not capture card");
+    });
   };
 
   ns.renderHistoryChart = function (container, runs, valueKey, label) {
@@ -107,12 +220,15 @@
     }
     const vals = runs.slice().reverse().map(function (r) { return Number(r[valueKey]); });
     const w = 600, h = 160;
-    const pad = { l: 32, r: 12, t: 12, b: 24 };
+    const pad = { l: 18, r: 18, t: 20, b: 24 };
     const innerW = w - pad.l - pad.r;
     const innerH = h - pad.t - pad.b;
     const max = Math.max.apply(null, vals.concat([1]));
     const min = 0;
     const step = vals.length > 1 ? innerW / (vals.length - 1) : 0;
+    const formatValue = function (v) {
+      return Number.isInteger(v) ? String(v) : Number(v).toFixed(1);
+    };
 
     const svg = svgEl("svg", {
       class: "chart-svg",
@@ -139,16 +255,16 @@
       svg.appendChild(svgEl("path", { class: "line", d: d }));
     }
 
-    pts.forEach(function (p) {
+    pts.forEach(function (p, i) {
       svg.appendChild(svgEl("circle", { class: "point", cx: p[0], cy: p[1], r: 3 }));
+      const lab = svgEl("text", {
+        class: "label",
+        x: p[0], y: p[1] - 8,
+        "text-anchor": "middle"
+      });
+      lab.textContent = formatValue(vals[i]);
+      svg.appendChild(lab);
     });
-
-    const labelEl = svgEl("text", {
-      class: "label",
-      x: pad.l, y: pad.t + 4
-    });
-    labelEl.textContent = label + " (last " + vals.length + ")";
-    svg.appendChild(labelEl);
 
     container.appendChild(svg);
   };

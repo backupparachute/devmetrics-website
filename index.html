@@ -27,11 +27,11 @@ title: "Velocity is a trap. Deploy more often and everything else has to get bet
       {% assign calcs = site.calculators | sort: "order" %}
       {% for calc in calcs %}
         <div class="col">
-          <div class="card h-100 bg-body-tertiary border-0">
+          <div class="card clickable-card h-100 bg-body-tertiary border-0 position-relative">
             <div class="card-body p-4">
               <h3 class="h5 mb-2">{{ calc.title }}</h3>
               <p class="text-body-secondary mb-4">{{ calc.claim }}</p>
-              <a href="{{ calc.url | relative_url }}" class="link-body-emphasis">Run &rarr;</a>
+              <a href="{{ calc.url | relative_url }}" class="link-body-emphasis stretched-link">Run &rarr;</a>
             </div>
           </div>
         </div>
@@ -78,14 +78,14 @@ title: "Velocity is a trap. Deploy more often and everything else has to get bet
       {% assign essays = site.essays | sort: "order" %}
       {% for essay in essays %}
         <div class="col">
-          <div class="card h-100 bg-body-tertiary border-0">
+          <div class="card clickable-card h-100 bg-body-tertiary border-0 position-relative">
             <div class="card-body p-4">
               <h3 class="h5 mb-2">
                 {{ essay.title }}
                 {% if essay.published == false %}<span class="badge bg-secondary ms-1 align-middle">Draft</span>{% endif %}
               </h3>
               <p class="text-body-secondary mb-4">{{ essay.summary }}</p>
-              <a href="{{ essay.url | relative_url }}" class="link-body-emphasis">Read &rarr;</a>
+              <a href="{{ essay.url | relative_url }}" class="link-body-emphasis stretched-link">Read &rarr;</a>
             </div>
           </div>
         </div>
